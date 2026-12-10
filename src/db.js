@@ -1,0 +1,20 @@
+const Database = require('better-sqlite3');
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const read = (f) => fs.readFileSync(path.join(root, 'db', f), 'utf8');
+
+function openDb(file = process.env.DB_PATH || path.join(root, 'data', 'tasks.db')) {
+  if (file !== ':memory:') fs.mkdirSync(path.dirname(file), { recursive: true });
+  const db = new Database(file);
+  db.pragma('journal_mode = WAL');
+  db.exec(read('schema.sql')); // idempotent: safe to run on every start
+  return db;
+}
+
+function seedIfEmpty(db) {
+  if (db.prepare('SELECT COUNT(*) AS c FROM tasks').get().c === 0) db.exec(read('seed.sql'));
+}
+
+module.exports = { openDb, seedIfEmpty };
