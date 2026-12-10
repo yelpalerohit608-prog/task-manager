@@ -1,6 +1,6 @@
 # Task Manager
 
-A full-stack task management app: **Node.js + Express** API, **SQLite** database, and a dependency-free **vanilla JS** frontend served by the same server.
+A full-stack task management app: **Node.js + Express** API, **SQLite** (Node built-in `node:sqlite`) database, and a dependency-free **vanilla JS** frontend served by the same server.
 
 ## Features
 - Create, view, edit and delete tasks (title, description, status, priority, due date)
@@ -11,7 +11,7 @@ A full-stack task management app: **Node.js + Express** API, **SQLite** database
 - Data persists in a SQLite file, so it survives restarts
 
 ## Prerequisites
-- Node.js 18 or newer (npm included)
+- Node.js 22.5 or newer (npm included)
 
 ## Setup and run
 ```bash

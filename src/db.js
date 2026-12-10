@@ -1,4 +1,5 @@
-const Database = require('better-sqlite3');
+// Uses Node's built-in SQLite (node:sqlite), so no native packages need to be compiled.
+const { DatabaseSync } = require('node:sqlite');
 const fs = require('fs');
 const path = require('path');
 
@@ -7,8 +8,8 @@ const read = (f) => fs.readFileSync(path.join(root, 'db', f), 'utf8');
 
 function openDb(file = process.env.DB_PATH || path.join(root, 'data', 'tasks.db')) {
   if (file !== ':memory:') fs.mkdirSync(path.dirname(file), { recursive: true });
-  const db = new Database(file);
-  db.pragma('journal_mode = WAL');
+  const db = new DatabaseSync(file);
+  db.exec('PRAGMA journal_mode = WAL;');
   db.exec(read('schema.sql')); // idempotent: safe to run on every start
   return db;
 }

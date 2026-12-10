@@ -8,9 +8,8 @@
     "dev": "node --watch src/server.js",
     "test": "node --test tests/"
   },
-  "engines": { "node": ">=18" },
+  "engines": { "node": ">=22.5" },
   "dependencies": {
-    "better-sqlite3": "^11.5.0",
     "express": "^4.21.0"
   }
 }
